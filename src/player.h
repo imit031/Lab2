@@ -4,7 +4,7 @@
 #define INVENTORY_SIZE 10
 #define EQUIPMENT_SLOTS 3
 // Перечисление для типов слотов(голова, тело, обувь)
-typedef enum { 
+typedef enum {
     SLOT_HEAD = 0,
     SLOT_BODY = 1,
     SLOT_FEET = 2
@@ -27,7 +27,10 @@ typedef struct {
     int x;
     int y;
     int inventory[INVENTORY_SIZE];
+    //структора хранит название предмета, тип слота и бонусы 
     Equipment equipment[EQUIPMENT_SLOTS];
+    int attack; // Сила удара/добычи
+    int defense;  // Защита от урона
 } Player;
 
 void handle_create_player(Player** p);
@@ -41,7 +44,7 @@ typedef enum {
     MENU_CREATE_PLAYER = 1,
     MENU_PLAYER_CARD = 2,
     MENU_TIME = 3,
-    MENU_INVENTORY = 4,
+    MENU_INVENTORY = 4, 
     MENU_PUT_ITEM = 5,
     MENU_DROP_ITEM = 6,
     MENU_CLEAR_ITEMS = 7,
