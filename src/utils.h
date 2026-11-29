@@ -1,5 +1,5 @@
 #ifndef UTILS_H //// Защита от повторного включения
-#define UTILS_H
+#define UTILS_H 
 #include "player.h"
 #define MAX_ITEMS 10
 #define MAX_NAME_LEN 32
