@@ -27,6 +27,8 @@ void create_player(Player** p) { // принимает указатель на �
     (*p)->max_stamina = 50; 
     (*p)->stamina = 50;
     (*p)->gold = 0;
+    (*p)->attack = 5;
+    (*p)->defense = 2;
     int start_inv[INVENTORY_SIZE] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 }; // ID предметов
     for (int i = 0; i < INVENTORY_SIZE; i++) {
         (*p)->inventory[i] = start_inv[i]; //копируем инвентарь в структуру 
@@ -131,11 +133,11 @@ void handle_equipment_menu(Player* p) { //функция управления э
         return;
     }
 
-    int choice; //выбор огрока 
+    int choice; //выбор игрока 
     while (1) {
         printf("\n=== УПРАВЛЕНИЕ СНАРЯЖЕНИЕМ ===\n");
         printf("Текущая экипировка:\n");
-        printf("  Голова: %s (HP +%d, Stamina +%d)\n", p->equipment[SLOT_HEAD].name, p->equipment[SLOT_HEAD].bonus_hp, p->equipment[SLOT_HEAD].bonus_stamina); //что надеото на голову, бонус к силе и выносливости 
+        printf("  Голова: %s (HP +%d, Stamina +%d)\n", p->equipment[SLOT_HEAD].name, p->equipment[SLOT_HEAD].bonus_hp, p->equipment[SLOT_HEAD].bonus_stamina); //берем имя предмата из слота для головы, берем бонус к здоровью и выносливости 
         printf("  Тело:   %s (HP +%d, Stamina +%d)\n", p->equipment[SLOT_BODY].name, p->equipment[SLOT_BODY].bonus_hp, p->equipment[SLOT_BODY].bonus_stamina);//
         printf("  Обувь:  %s (HP +%d, Stamina +%d)\n", p->equipment[SLOT_FEET].name, p->equipment[SLOT_FEET].bonus_hp, p->equipment[SLOT_FEET].bonus_stamina);
 
@@ -154,8 +156,8 @@ void handle_equipment_menu(Player* p) { //функция управления э
         if (choice == -1) break;
 
         if (choice == 1) {
-            Equipment helmet = { "Железный шлем", SLOT_HEAD, 20, 0 };
-            equip_item(p, helmet);
+            Equipment helmet = { "Железный шлем", SLOT_HEAD, 20, 0 }; //бонус 20 к здоровью 
+            equip_item(p, helmet); //берем игрока 
         }
         else if (choice == 2) {
             Equipment armor = { "Кожаная броня", SLOT_BODY, 10, 15 };
