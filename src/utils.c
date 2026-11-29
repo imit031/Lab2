@@ -3,7 +3,7 @@
 
 void clear_buffer(void) {
     int c;
-    while ((c = getchar()) != '\n' && c != EOF); //очистка 
+    while ((c = getchar()) != '\n' && c != EOF); //очистка и
 }
 void handle_time_menu(int* day, int* hour, Player* p) {
     int choice;
