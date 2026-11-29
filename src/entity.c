@@ -17,7 +17,7 @@ Entity* generate_entities(char** map, int height, int width, int level, int* cou
 	// Если память есть, то выводим отладку и работаем дальше
 	printf("DEBUG: Выделено памяти под %d объектов\n", max_entities);
 	*count = 0;
-	for (int i = 0; i < max_entities; i++) {
+	for (int i = 0; i < max_entities; i++) { 
 		int x, y;
 		do {
 			x = rand() % (width - 2) + 1;
