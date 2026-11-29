@@ -1,9 +1,9 @@
-#define _CRT_SECURE_NO_WARNINGS //чтобы не было ошибок при сипользовании fopen, strcpy
+#define _CRT_SECURE_NO_WARNINGS //С‡С‚РѕР±С‹ РЅРµ Р±С‹Р»Рѕ РѕС€РёР±РѕРє РїСЂРё СЃРёРїРѕР»СЊР·РѕРІР°РЅРёРё fopen, strcpy
 #include <stdio.h>
 #include <stdlib.h>
 #include <locale.h>
 #include <string.h> 
-#include <math.h> // Добавили для функции sqrt (туман войны)
+#include <math.h> // Р”РѕР±Р°РІРёР»Рё РґР»СЏ С„СѓРЅРєС†РёРё sqrt (С‚СѓРјР°РЅ РІРѕР№РЅС‹)
 #include "player.h"
 
 #define INVENTORY_SIZE 10
@@ -23,7 +23,7 @@
 
 
 void get_farmer_name(char* name) {
-	printf("Введите имя фермера: ");
+	printf("Р’РІРµРґРёС‚Рµ РёРјСЏ С„РµСЂРјРµСЂР°: ");
 	fgets(name, 32, stdin);
 	for (int i = 0; name[i] != '\0';i++) {
 		if (name[i] == '\n') {
@@ -34,91 +34,91 @@ void get_farmer_name(char* name) {
 }
 
 void search_item(char item_names[MAX_ITEMS][MAX_NAME_LEN], int inventory[INVENTORY_SIZE]) {
-	char search_name[MAX_NAME_LEN]; //переменная для хранения введенного слова 
-	printf("Введите названия предмета для поиска: ");
-	if (scanf_s("%31s", search_name, (unsigned)_countof(search_name)) != 1) { //возвращает 1, если  удалось успешно прочитать ровно одно слово
-		while (getchar() != '\n'); //Если ввод сломался, чистим буфер клавиатуры
-		return;  //досрочно выходим из функции
+	char search_name[MAX_NAME_LEN]; //РїРµСЂРµРјРµРЅРЅР°СЏ РґР»СЏ С…СЂР°РЅРµРЅРёСЏ РІРІРµРґРµРЅРЅРѕРіРѕ СЃР»РѕРІР° 
+	printf("Р’РІРµРґРёС‚Рµ РЅР°Р·РІР°РЅРёСЏ РїСЂРµРґРјРµС‚Р° РґР»СЏ РїРѕРёСЃРєР°: ");
+	if (scanf_s("%31s", search_name, (unsigned)_countof(search_name)) != 1) { //РІРѕР·РІСЂР°С‰Р°РµС‚ 1, РµСЃР»Рё  СѓРґР°Р»РѕСЃСЊ СѓСЃРїРµС€РЅРѕ РїСЂРѕС‡РёС‚Р°С‚СЊ СЂРѕРІРЅРѕ РѕРґРЅРѕ СЃР»РѕРІРѕ
+		while (getchar() != '\n'); //Р•СЃР»Рё РІРІРѕРґ СЃР»РѕРјР°Р»СЃСЏ, С‡РёСЃС‚РёРј Р±СѓС„РµСЂ РєР»Р°РІРёР°С‚СѓСЂС‹
+		return;  //РґРѕСЃСЂРѕС‡РЅРѕ РІС‹С…РѕРґРёРј РёР· С„СѓРЅРєС†РёРё
 	}
 	while (getchar() != '\n');
-	search_name[MAX_NAME_LEN - 1] = '\0';  //квадратных скобках вычисляем индекс самого последнего элемента массива
+	search_name[MAX_NAME_LEN - 1] = '\0';  //РєРІР°РґСЂР°С‚РЅС‹С… СЃРєРѕР±РєР°С… РІС‹С‡РёСЃР»СЏРµРј РёРЅРґРµРєСЃ СЃР°РјРѕРіРѕ РїРѕСЃР»РµРґРЅРµРіРѕ СЌР»РµРјРµРЅС‚Р° РјР°СЃСЃРёРІР°
 
-	int target_id = -1; //Переменная для хранения найденного IDка не найдено)
-	for (int i = 0; i < MAX_ITEMS; i++) { //Цикл обхода всего каталога предметов
+	int target_id = -1; //РџРµСЂРµРјРµРЅРЅР°СЏ РґР»СЏ С…СЂР°РЅРµРЅРёСЏ РЅР°Р№РґРµРЅРЅРѕРіРѕ IDРєР° РЅРµ РЅР°Р№РґРµРЅРѕ)
+	for (int i = 0; i < MAX_ITEMS; i++) { //Р¦РёРєР» РѕР±С…РѕРґР° РІСЃРµРіРѕ РєР°С‚Р°Р»РѕРіР° РїСЂРµРґРјРµС‚РѕРІ
 		if (strcmp(item_names[i], search_name) == 0) {
-			target_id = i; //запоминаем числовой ID этого предмета
+			target_id = i; //Р·Р°РїРѕРјРёРЅР°РµРј С‡РёСЃР»РѕРІРѕР№ ID СЌС‚РѕРіРѕ РїСЂРµРґРјРµС‚Р°
 			break;
 		}
 	}
 
-	if (target_id == -1) {  //Если после цикла target_id остался равен -1, значит предмета нет в игре
-		printf("Такого предмета нет в каталоге!\n");
+	if (target_id == -1) {  //Р•СЃР»Рё РїРѕСЃР»Рµ С†РёРєР»Р° target_id РѕСЃС‚Р°Р»СЃСЏ СЂР°РІРµРЅ -1, Р·РЅР°С‡РёС‚ РїСЂРµРґРјРµС‚Р° РЅРµС‚ РІ РёРіСЂРµ
+		printf("РўР°РєРѕРіРѕ РїСЂРµРґРјРµС‚Р° РЅРµС‚ РІ РєР°С‚Р°Р»РѕРіРµ!\n");
 		return;
 	}
 
-	int count = 0;  //Счетчик, сколько раз мы нашли предмет в рюкзаке
-	printf("Предмет найден в слотах: ");
+	int count = 0;  //РЎС‡РµС‚С‡РёРє, СЃРєРѕР»СЊРєРѕ СЂР°Р· РјС‹ РЅР°С€Р»Рё РїСЂРµРґРјРµС‚ РІ СЂСЋРєР·Р°РєРµ
+	printf("РџСЂРµРґРјРµС‚ РЅР°Р№РґРµРЅ РІ СЃР»РѕС‚Р°С…: ");
 	for (int i = 0; i < INVENTORY_SIZE; i++) {
 		if (inventory[i] == target_id) {
 			printf("%d ", i);
-			count++;  //Увеличиваем счетчик найденных предметов
+			count++;  //РЈРІРµР»РёС‡РёРІР°РµРј СЃС‡РµС‚С‡РёРє РЅР°Р№РґРµРЅРЅС‹С… РїСЂРµРґРјРµС‚РѕРІ
 		}
 	}
 	printf("\n");
 }
 
-//запись состояния в дневник фермера 
-void write_diary(int day, int hour, const char* name, char names[MAX_ITEMS][MAX_NAME_LEN], int inv[INVENTORY_SIZE]) { //Функция записи состояния принимает время, имя фермера, каталог названий и рюкзак9
+//Р·Р°РїРёСЃСЊ СЃРѕСЃС‚РѕСЏРЅРёСЏ РІ РґРЅРµРІРЅРёРє С„РµСЂРјРµСЂР° 
+void write_diary(int day, int hour, const char* name, char names[MAX_ITEMS][MAX_NAME_LEN], int inv[INVENTORY_SIZE]) { //Р¤СѓРЅРєС†РёСЏ Р·Р°РїРёСЃРё СЃРѕСЃС‚РѕСЏРЅРёСЏ РїСЂРёРЅРёРјР°РµС‚ РІСЂРµРјСЏ, РёРјСЏ С„РµСЂРјРµСЂР°, РєР°С‚Р°Р»РѕРі РЅР°Р·РІР°РЅРёР№ Рё СЂСЋРєР·Р°Рє9
 	FILE* diary = fopen("diary.txt", "a");
-	if (diary == NULL) { ////Защита,если файл не удалось открыть или создать
-		printf("Ошибка: Не удалось открыть или создать файл diary.txt!\n");
+	if (diary == NULL) { ////Р—Р°С‰РёС‚Р°,РµСЃР»Рё С„Р°Р№Р» РЅРµ СѓРґР°Р»РѕСЃСЊ РѕС‚РєСЂС‹С‚СЊ РёР»Рё СЃРѕР·РґР°С‚СЊ
+		printf("РћС€РёР±РєР°: РќРµ СѓРґР°Р»РѕСЃСЊ РѕС‚РєСЂС‹С‚СЊ РёР»Рё СЃРѕР·РґР°С‚СЊ С„Р°Р№Р» diary.txt!\n");
 		return;
 	}
-	fprintf(diary, "[День %d, %02d:00] Фермер %s сохранил состояние.\n", day, hour, name);
-	for (int i = 0; i < INVENTORY_SIZE; i++) {  //Цикл для поочередного обхода всех 10 слотов инвентаря фермера
-		int id = inv[i]; // Достаем числовой ID предмета из текущего слота рюкзака
-		fprintf(diary, " Слот %d: %s\n", i, names[id]);
+	fprintf(diary, "[Р”РµРЅСЊ %d, %02d:00] Р¤РµСЂРјРµСЂ %s СЃРѕС…СЂР°РЅРёР» СЃРѕСЃС‚РѕСЏРЅРёРµ.\n", day, hour, name);
+	for (int i = 0; i < INVENTORY_SIZE; i++) {  //Р¦РёРєР» РґР»СЏ РїРѕРѕС‡РµСЂРµРґРЅРѕРіРѕ РѕР±С…РѕРґР° РІСЃРµС… 10 СЃР»РѕС‚РѕРІ РёРЅРІРµРЅС‚Р°СЂСЏ С„РµСЂРјРµСЂР°
+		int id = inv[i]; // Р”РѕСЃС‚Р°РµРј С‡РёСЃР»РѕРІРѕР№ ID РїСЂРµРґРјРµС‚Р° РёР· С‚РµРєСѓС‰РµРіРѕ СЃР»РѕС‚Р° СЂСЋРєР·Р°РєР°
+		fprintf(diary, " РЎР»РѕС‚ %d: %s\n", i, names[id]);
 	}
 	fclose(diary);
-	printf("[Успешно]: Состояние фермы записано в diary.txt.\n");
+	printf("[РЈСЃРїРµС€РЅРѕ]: РЎРѕСЃС‚РѕСЏРЅРёРµ С„РµСЂРјС‹ Р·Р°РїРёСЃР°РЅРѕ РІ diary.txt.\n");
 }
 
-//Проверка рецептов крафта 
-void check_craft(int inv[INVENTORY_SIZE], char names[MAX_ITEMS][MAX_NAME_LEN]) {  //Функция проверки рецептов крафта принимает рюкзак фермера и каталог названий
-	printf("--- ПРОВЕРКА РЕЦЕПТОВ КРАФТА ---\n");
+//РџСЂРѕРІРµСЂРєР° СЂРµС†РµРїС‚РѕРІ РєСЂР°С„С‚Р° 
+void check_craft(int inv[INVENTORY_SIZE], char names[MAX_ITEMS][MAX_NAME_LEN]) {  //Р¤СѓРЅРєС†РёСЏ РїСЂРѕРІРµСЂРєРё СЂРµС†РµРїС‚РѕРІ РєСЂР°С„С‚Р° РїСЂРёРЅРёРјР°РµС‚ СЂСЋРєР·Р°Рє С„РµСЂРјРµСЂР° Рё РєР°С‚Р°Р»РѕРі РЅР°Р·РІР°РЅРёР№
+	printf("--- РџР РћР’Р•Р РљРђ Р Р•Р¦Р•РџРўРћР’ РљР РђР¤РўРђ ---\n");
 
-	// 1. Считаем сколько ресурсов в рюкзаке
-	int resources[MAX_ITEMS] = { 0 };  //Создаем и чистим память от мусора для подсчета количества наших ресурсов
+	// 1. РЎС‡РёС‚Р°РµРј СЃРєРѕР»СЊРєРѕ СЂРµСЃСѓСЂСЃРѕРІ РІ СЂСЋРєР·Р°РєРµ
+	int resources[MAX_ITEMS] = { 0 };  //РЎРѕР·РґР°РµРј Рё С‡РёСЃС‚РёРј РїР°РјСЏС‚СЊ РѕС‚ РјСѓСЃРѕСЂР° РґР»СЏ РїРѕРґСЃС‡РµС‚Р° РєРѕР»РёС‡РµСЃС‚РІР° РЅР°С€РёС… СЂРµСЃСѓСЂСЃРѕРІ
 	for (int i = 0; i < INVENTORY_SIZE; i++) {
-		resources[inv[i]]++;  //++ увеличивает значение в соответствующей ячейке на единицу
+		resources[inv[i]]++;  //++ СѓРІРµР»РёС‡РёРІР°РµС‚ Р·РЅР°С‡РµРЅРёРµ РІ СЃРѕРѕС‚РІРµС‚СЃС‚РІСѓСЋС‰РµР№ СЏС‡РµР№РєРµ РЅР° РµРґРёРЅРёС†Сѓ
 	}
 
-	// 2. Открываем файлы
+	// 2. РћС‚РєСЂС‹РІР°РµРј С„Р°Р№Р»С‹
 	FILE* in = fopen("input.txt", "r");
 	FILE* out = fopen("output.txt", "w");
 
-	if (in == NULL || out == NULL) {   //Защита: если хотя бы один файл не открылся, аварийно завершаем работу
-		printf("Ошибка: не удалось открыть файлы!\n");
+	if (in == NULL || out == NULL) {   //Р—Р°С‰РёС‚Р°: РµСЃР»Рё С…РѕС‚СЏ Р±С‹ РѕРґРёРЅ С„Р°Р№Р» РЅРµ РѕС‚РєСЂС‹Р»СЃСЏ, Р°РІР°СЂРёР№РЅРѕ Р·Р°РІРµСЂС€Р°РµРј СЂР°Р±РѕС‚Сѓ
+		printf("РћС€РёР±РєР°: РЅРµ СѓРґР°Р»РѕСЃСЊ РѕС‚РєСЂС‹С‚СЊ С„Р°Р№Р»С‹!\n");
 		if (in) fclose(in);
 		if (out) fclose(out);
 		return;
 	}
 
 	char craft_name[MAX_NAME_LEN];
-	int req1, req2, req3;  //Переменные для хранения трех числовых ID компонентов рецепта
+	int req1, req2, req3;  //РџРµСЂРµРјРµРЅРЅС‹Рµ РґР»СЏ С…СЂР°РЅРµРЅРёСЏ С‚СЂРµС… С‡РёСЃР»РѕРІС‹С… ID РєРѕРјРїРѕРЅРµРЅС‚РѕРІ СЂРµС†РµРїС‚Р°
 
 	while (fscanf(in, "%31s %d %d %d", craft_name, &req1, &req2, &req3) == 4) {
 		int temp_res[MAX_ITEMS];
 		for (int j = 0; j < MAX_ITEMS; j++) {
-			temp_res[j] = resources[j]; // Копируем наши ресурсы во временный массив, чтобы не испортить реальный рюкзак
+			temp_res[j] = resources[j]; // РљРѕРїРёСЂСѓРµРј РЅР°С€Рё СЂРµСЃСѓСЂСЃС‹ РІРѕ РІСЂРµРјРµРЅРЅС‹Р№ РјР°СЃСЃРёРІ, С‡С‚РѕР±С‹ РЅРµ РёСЃРїРѕСЂС‚РёС‚СЊ СЂРµР°Р»СЊРЅС‹Р№ СЂСЋРєР·Р°Рє
 		}
 
-		int can_craft = 1; //1-ресурсов хватает 
-		if (temp_res[req1] > 0) {  //если первый ресурс есть в наличии 
-			temp_res[req1]--; //забираем одну штуку 
+		int can_craft = 1; //1-СЂРµСЃСѓСЂСЃРѕРІ С…РІР°С‚Р°РµС‚ 
+		if (temp_res[req1] > 0) {  //РµСЃР»Рё РїРµСЂРІС‹Р№ СЂРµСЃСѓСЂСЃ РµСЃС‚СЊ РІ РЅР°Р»РёС‡РёРё 
+			temp_res[req1]--; //Р·Р°Р±РёСЂР°РµРј РѕРґРЅСѓ С€С‚СѓРєСѓ 
 		}
 		else {
-			can_craft = 0; // иначе, не хватает 
+			can_craft = 0; // РёРЅР°С‡Рµ, РЅРµ С…РІР°С‚Р°РµС‚ 
 		}
 
 		if (temp_res[req2] > 0) {
@@ -134,16 +134,16 @@ void check_craft(int inv[INVENTORY_SIZE], char names[MAX_ITEMS][MAX_NAME_LEN]) {
 		else {
 			can_craft = 0;
 		}
-		//Если после всех проверок флаг остался равен единице
+		//Р•СЃР»Рё РїРѕСЃР»Рµ РІСЃРµС… РїСЂРѕРІРµСЂРѕРє С„Р»Р°Рі РѕСЃС‚Р°Р»СЃСЏ СЂР°РІРµРЅ РµРґРёРЅРёС†Рµ
 		if (can_craft == 1) {
-			printf("Рецепт %s: ДОСТУПНО\n", craft_name);
-			fprintf(out, "Рецепт %s: ДОСТУПНО\n", craft_name);
+			printf("Р РµС†РµРїС‚ %s: Р”РћРЎРўРЈРџРќРћ\n", craft_name);
+			fprintf(out, "Р РµС†РµРїС‚ %s: Р”РћРЎРўРЈРџРќРћ\n", craft_name);
 		}
 		else {
-			printf("Рецепт %s: НЕ ХВАТАЕТ РЕСУРСОВ ( ", craft_name);
-			fprintf(out, "Рецепт %s: НЕ ХВАТАЕТ РЕСУРСОВ ( ", craft_name);
+			printf("Р РµС†РµРїС‚ %s: РќР• РҐР’РђРўРђР•Рў Р Р•РЎРЈР РЎРћР’ ( ", craft_name);
+			fprintf(out, "Р РµС†РµРїС‚ %s: РќР• РҐР’РђРўРђР•Рў Р Р•РЎРЈР РЎРћР’ ( ", craft_name);
 
-			if (resources[req1] < 1 || (req1 == req2 && resources[req1] < 2) || (req1 == req2 && req1 == req3 && resources[req1] < 3)) { printf("%s ", names[req1]); fprintf(out, "%s ", names[req1]); } //проверяет три сценария нехватки ресурса
+			if (resources[req1] < 1 || (req1 == req2 && resources[req1] < 2) || (req1 == req2 && req1 == req3 && resources[req1] < 3)) { printf("%s ", names[req1]); fprintf(out, "%s ", names[req1]); } //РїСЂРѕРІРµСЂСЏРµС‚ С‚СЂРё СЃС†РµРЅР°СЂРёСЏ РЅРµС…РІР°С‚РєРё СЂРµСЃСѓСЂСЃР°
 			if (resources[req2] < 1 || (req2 == req1 && resources[req2] < 2) || (req2 == req1 && req2 == req3 && resources[req2] < 3)) { printf("%s ", names[req2]); fprintf(out, "%s ", names[req2]); }
 			if (resources[req3] < 1 || (req3 == req1 && resources[req3] < 2) || (req3 == req1 && req3 == req2 && resources[req3] < 3)) { printf("%s ", names[req3]); fprintf(out, "%s ", names[req3]); }
 
@@ -154,43 +154,43 @@ void check_craft(int inv[INVENTORY_SIZE], char names[MAX_ITEMS][MAX_NAME_LEN]) {
 
 	fclose(in);
 	fclose(out);
-	printf("[Успешно]: Результаты проверки записаны в output.txt.\n");
+	printf("[РЈСЃРїРµС€РЅРѕ]: Р РµР·СѓР»СЊС‚Р°С‚С‹ РїСЂРѕРІРµСЂРєРё Р·Р°РїРёСЃР°РЅС‹ РІ output.txt.\n");
 
 }
 
-void load_item_catalogue(char names[MAX_ITEMS][MAX_NAME_LEN]) { //Функция загрузки каталога принимает массив строк для заполнения именами предметов
+void load_item_catalogue(char names[MAX_ITEMS][MAX_NAME_LEN]) { //Р¤СѓРЅРєС†РёСЏ Р·Р°РіСЂСѓР·РєРё РєР°С‚Р°Р»РѕРіР° РїСЂРёРЅРёРјР°РµС‚ РјР°СЃСЃРёРІ СЃС‚СЂРѕРє РґР»СЏ Р·Р°РїРѕР»РЅРµРЅРёСЏ РёРјРµРЅР°РјРё РїСЂРµРґРјРµС‚РѕРІ
 	FILE* file = fopen("items.txt", "r");
-	if (file == NULL) {   //Защита: если файл items.txt отсутствует на диске
-		printf("[Предупреждение]: Файл items.txt не найден!Загружен каталог по умолчанию.\n");
-		strcpy(names[0], "Пусто");
-		strcpy(names[1], "Дерево");
-		strcpy(names[2], "Камень");
-		strcpy(names[3], "Семена");
-		strcpy(names[4], "Пшеница");
-		strcpy(names[5], "Инструмент");
-		strcpy(names[6], "Морковь");
-		strcpy(names[7], "Вода");
-		strcpy(names[8], "Урожай");
-		strcpy(names[9], "Молоко");
+	if (file == NULL) {   //Р—Р°С‰РёС‚Р°: РµСЃР»Рё С„Р°Р№Р» items.txt РѕС‚СЃСѓС‚СЃС‚РІСѓРµС‚ РЅР° РґРёСЃРєРµ
+		printf("[РџСЂРµРґСѓРїСЂРµР¶РґРµРЅРёРµ]: Р¤Р°Р№Р» items.txt РЅРµ РЅР°Р№РґРµРЅ!Р—Р°РіСЂСѓР¶РµРЅ РєР°С‚Р°Р»РѕРі РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ.\n");
+		strcpy(names[0], "РџСѓСЃС‚Рѕ");
+		strcpy(names[1], "Р”РµСЂРµРІРѕ");
+		strcpy(names[2], "РљР°РјРµРЅСЊ");
+		strcpy(names[3], "РЎРµРјРµРЅР°");
+		strcpy(names[4], "РџС€РµРЅРёС†Р°");
+		strcpy(names[5], "РРЅСЃС‚СЂСѓРјРµРЅС‚");
+		strcpy(names[6], "РњРѕСЂРєРѕРІСЊ");
+		strcpy(names[7], "Р’РѕРґР°");
+		strcpy(names[8], "РЈСЂРѕР¶Р°Р№");
+		strcpy(names[9], "РњРѕР»РѕРєРѕ");
 		return;
 	}
-	int id; //еременная для временного хранения считанного из файла номера предмета
+	int id; //РµСЂРµРјРµРЅРЅР°СЏ РґР»СЏ РІСЂРµРјРµРЅРЅРѕРіРѕ С…СЂР°РЅРµРЅРёСЏ СЃС‡РёС‚Р°РЅРЅРѕРіРѕ РёР· С„Р°Р№Р»Р° РЅРѕРјРµСЂР° РїСЂРµРґРјРµС‚Р°
 	char buffer[MAX_NAME_LEN] = { 0 };
-	while (fscanf(file, "%d %31s", &id, buffer) == 2) {  // читаем файл, пока fscanf успешно находит пару из числа и слова 
+	while (fscanf(file, "%d %31s", &id, buffer) == 2) {  // С‡РёС‚Р°РµРј С„Р°Р№Р», РїРѕРєР° fscanf СѓСЃРїРµС€РЅРѕ РЅР°С…РѕРґРёС‚ РїР°СЂСѓ РёР· С‡РёСЃР»Р° Рё СЃР»РѕРІР° 
 		if (id >= 0 && id < MAX_ITEMS) {
-			strcpy(names[id], buffer);  //берем считанное слово из buffer и записываем под номером id в таблицу 
+			strcpy(names[id], buffer);  //Р±РµСЂРµРј СЃС‡РёС‚Р°РЅРЅРѕРµ СЃР»РѕРІРѕ РёР· buffer Рё Р·Р°РїРёСЃС‹РІР°РµРј РїРѕРґ РЅРѕРјРµСЂРѕРј id РІ С‚Р°Р±Р»РёС†Сѓ 
 		}
 	}
 	fclose(file);
-	printf("[Успешно]: Каталог предметов загружен из файла items.txt.\n");
+	printf("[РЈСЃРїРµС€РЅРѕ]: РљР°С‚Р°Р»РѕРі РїСЂРµРґРјРµС‚РѕРІ Р·Р°РіСЂСѓР¶РµРЅ РёР· С„Р°Р№Р»Р° items.txt.\n");
 
 }
 
 
 
 int main() {
-	setlocale(LC_CTYPE, "rus"); // чтобы буквы нормальные были 
-	system("chcp 1251 > nul"); // чтобы буквы нормальные были 
+	setlocale(LC_CTYPE, "rus"); // С‡С‚РѕР±С‹ Р±СѓРєРІС‹ РЅРѕСЂРјР°Р»СЊРЅС‹Рµ Р±С‹Р»Рё 
+	system("chcp 1251 > nul"); // С‡С‚РѕР±С‹ Р±СѓРєРІС‹ РЅРѕСЂРјР°Р»СЊРЅС‹Рµ Р±С‹Р»Рё 
 	srand(time(NULL));
 
 	char item_names[MAX_ITEMS][MAX_NAME_LEN];
@@ -206,29 +206,29 @@ int main() {
 	int item_id;
 	int cleared_slots;
 	int i;
-	while (1) {  //бесконечный цикл 
+	while (1) {  //Р±РµСЃРєРѕРЅРµС‡РЅС‹Р№ С†РёРєР» 
 		if (my_player != NULL) {
-			printf("\n===Привет, %s!Добро пожаловать на ферму!===\n", my_player->name);
+			printf("\n===РџСЂРёРІРµС‚, %s!Р”РѕР±СЂРѕ РїРѕР¶Р°Р»РѕРІР°С‚СЊ РЅР° С„РµСЂРјСѓ!===\n", my_player->name);
 		}
 		else {
-			printf("\n===Привет,странник! Добро пожаловать на ферму!===\n");
+			printf("\n===РџСЂРёРІРµС‚,СЃС‚СЂР°РЅРЅРёРє! Р”РѕР±СЂРѕ РїРѕР¶Р°Р»РѕРІР°С‚СЊ РЅР° С„РµСЂРјСѓ!===\n");
 		}
-		printf("0.Выход\n");
-		printf("1.Создать/пересоздать персонажа\n");
-		printf("2.Карточка персонажа\n");
-		printf("3.Управление временем (часы, ждать, спать)\n");
-		printf("4.Посмотреть инвентарь\n");
-		printf("5.Управление снаряжением\n"); // <--- НОВЫЙ ПУНКТ
-		printf("6.Положить предметы в слот\n");
-		printf("7.Выбросить предмет\n");
-		printf("8.Очистка от мусора\n");
-		printf("9.Поиск предмета по названию\n");
-		printf("10.Записать состояние в дневник фермера (diary.txt)\n");
-		printf("11.Проверить рецепт крафта.(input.txt)\n");
-		printf("12.Отправиться в приключение\n");
+		printf("0.Р’С‹С…РѕРґ\n");
+		printf("1.РЎРѕР·РґР°С‚СЊ/РїРµСЂРµСЃРѕР·РґР°С‚СЊ РїРµСЂСЃРѕРЅР°Р¶Р°\n");
+		printf("2.РљР°СЂС‚РѕС‡РєР° РїРµСЂСЃРѕРЅР°Р¶Р°\n");
+		printf("3.РЈРїСЂР°РІР»РµРЅРёРµ РІСЂРµРјРµРЅРµРј (С‡Р°СЃС‹, Р¶РґР°С‚СЊ, СЃРїР°С‚СЊ)\n");
+		printf("4.РџРѕСЃРјРѕС‚СЂРµС‚СЊ РёРЅРІРµРЅС‚Р°СЂСЊ\n");
+		printf("5.РЈРїСЂР°РІР»РµРЅРёРµ СЃРЅР°СЂСЏР¶РµРЅРёРµРј\n"); // <--- РќРћР’Р«Р™ РџРЈРќРљРў
+		printf("6.РџРѕР»РѕР¶РёС‚СЊ РїСЂРµРґРјРµС‚С‹ РІ СЃР»РѕС‚\n");
+		printf("7.Р’С‹Р±СЂРѕСЃРёС‚СЊ РїСЂРµРґРјРµС‚\n");
+		printf("8.РћС‡РёСЃС‚РєР° РѕС‚ РјСѓСЃРѕСЂР°\n");
+		printf("9.РџРѕРёСЃРє РїСЂРµРґРјРµС‚Р° РїРѕ РЅР°Р·РІР°РЅРёСЋ\n");
+		printf("10.Р—Р°РїРёСЃР°С‚СЊ СЃРѕСЃС‚РѕСЏРЅРёРµ РІ РґРЅРµРІРЅРёРє С„РµСЂРјРµСЂР° (diary.txt)\n");
+		printf("11.РџСЂРѕРІРµСЂРёС‚СЊ СЂРµС†РµРїС‚ РєСЂР°С„С‚Р°.(input.txt)\n");
+		printf("12.РћС‚РїСЂР°РІРёС‚СЊСЃСЏ РІ РїСЂРёРєР»СЋС‡РµРЅРёРµ\n");
 
 		if (scanf_s("%d", &user_choice) != 1) {
-			printf("Неверный ввод\n");
+			printf("РќРµРІРµСЂРЅС‹Р№ РІРІРѕРґ\n");
 			clear_buffer();
 			continue;
 		}
@@ -243,7 +243,7 @@ int main() {
 			break;
 		case 2:
 			if (my_player == NULL) {
-				printf("Сначала создайте персонажа!\n");
+				printf("РЎРЅР°С‡Р°Р»Р° СЃРѕР·РґР°Р№С‚Рµ РїРµСЂСЃРѕРЅР°Р¶Р°!\n");
 			}
 			else {
 				print_player_card(my_player, current_day, current_hour, item_names);
@@ -255,37 +255,37 @@ int main() {
 		case 4:
 			show_inventory(my_player, item_names);
 			break;
-		case 5: //сняряжение 
+		case 5: //СЃРЅСЏСЂСЏР¶РµРЅРёРµ 
 			handle_equipment_menu(my_player);
 			break;
 		case 6: 
-			if (my_player == NULL) { printf("Сначала создайте персонажа!\n"); break; }
-			printf("Введите номер слота(0-9):");
-			if (scanf_s("%d", &slot_index) != 1) { printf("Неверный ввод\n"); scanf_s("%*s"); continue; }
+			if (my_player == NULL) { printf("РЎРЅР°С‡Р°Р»Р° СЃРѕР·РґР°Р№С‚Рµ РїРµСЂСЃРѕРЅР°Р¶Р°!\n"); break; }
+			printf("Р’РІРµРґРёС‚Рµ РЅРѕРјРµСЂ СЃР»РѕС‚Р°(0-9):");
+			if (scanf_s("%d", &slot_index) != 1) { printf("РќРµРІРµСЂРЅС‹Р№ РІРІРѕРґ\n"); scanf_s("%*s"); continue; }
 			if (slot_index >= 0 && slot_index < INVENTORY_SIZE) {
-				printf("Введите ID предмета(0-9):");
-				if (scanf_s("%d", &item_id) != 1) { printf("Неверный ввод\n"); scanf_s("%*s"); continue; }
-				if (item_id < 0 || item_id > 9) { printf("ID предмета должен быть от 0 до 9!"); break; }
+				printf("Р’РІРµРґРёС‚Рµ ID РїСЂРµРґРјРµС‚Р°(0-9):");
+				if (scanf_s("%d", &item_id) != 1) { printf("РќРµРІРµСЂРЅС‹Р№ РІРІРѕРґ\n"); scanf_s("%*s"); continue; }
+				if (item_id < 0 || item_id > 9) { printf("ID РїСЂРµРґРјРµС‚Р° РґРѕР»Р¶РµРЅ Р±С‹С‚СЊ РѕС‚ 0 РґРѕ 9!"); break; }
 				my_player->inventory[slot_index] = item_id;
-				printf("Предмет изменен\n");
+				printf("РџСЂРµРґРјРµС‚ РёР·РјРµРЅРµРЅ\n");
 			}
-			else { printf("Неверный номер слота\n"); }
+			else { printf("РќРµРІРµСЂРЅС‹Р№ РЅРѕРјРµСЂ СЃР»РѕС‚Р°\n"); }
 			break;
 		case 7: 
-			if (my_player == NULL) { printf("Сначала создайте персонажа!\n"); break; }
+			if (my_player == NULL) { printf("РЎРЅР°С‡Р°Р»Р° СЃРѕР·РґР°Р№С‚Рµ РїРµСЂСЃРѕРЅР°Р¶Р°!\n"); break; }
 			system("cls");
-			printf("Введите номер слота для удаления(0-9):");
-			if (scanf_s("%d", &slot_index) != 1) { printf("Неверный ввод\n"); scanf_s("%*s"); continue; }
+			printf("Р’РІРµРґРёС‚Рµ РЅРѕРјРµСЂ СЃР»РѕС‚Р° РґР»СЏ СѓРґР°Р»РµРЅРёСЏ(0-9):");
+			if (scanf_s("%d", &slot_index) != 1) { printf("РќРµРІРµСЂРЅС‹Р№ РІРІРѕРґ\n"); scanf_s("%*s"); continue; }
 			if (slot_index >= 0 && slot_index < INVENTORY_SIZE) {
 				my_player->inventory[slot_index] = ITEM_EMPTY;
-				printf("Слот удален\n");
+				printf("РЎР»РѕС‚ СѓРґР°Р»РµРЅ\n");
 			}
-			else { printf("Неверный номер слота\n"); }
+			else { printf("РќРµРІРµСЂРЅС‹Р№ РЅРѕРјРµСЂ СЃР»РѕС‚Р°\n"); }
 			break;
 		case 8: 
-			if (my_player == NULL) { printf("Сначала создайте персонажа!\n"); break; }
-			printf("Выберете предмет для удаления(0-9):\n");
-			if (scanf_s("%d", &item_id) != 1) { printf("Неверный ввод\n"); scanf_s("%*s"); continue; }
+			if (my_player == NULL) { printf("РЎРЅР°С‡Р°Р»Р° СЃРѕР·РґР°Р№С‚Рµ РїРµСЂСЃРѕРЅР°Р¶Р°!\n"); break; }
+			printf("Р’С‹Р±РµСЂРµС‚Рµ РїСЂРµРґРјРµС‚ РґР»СЏ СѓРґР°Р»РµРЅРёСЏ(0-9):\n");
+			if (scanf_s("%d", &item_id) != 1) { printf("РќРµРІРµСЂРЅС‹Р№ РІРІРѕРґ\n"); scanf_s("%*s"); continue; }
 			cleared_slots = 0;
 			for (i = 0; i < INVENTORY_SIZE; i++) {
 				if (my_player->inventory[i] == item_id) {
@@ -293,33 +293,33 @@ int main() {
 					cleared_slots++;
 				}
 			}
-			printf("Очистка завершена. Очищено слотов: %d\n", cleared_slots);
+			printf("РћС‡РёСЃС‚РєР° Р·Р°РІРµСЂС€РµРЅР°. РћС‡РёС‰РµРЅРѕ СЃР»РѕС‚РѕРІ: %d\n", cleared_slots);
 			break;
 		case 9:
-			if (my_player == NULL) { printf("Сначала создайте персонажа!\n"); break; }
-			search_item(item_names, my_player->inventory); // Передаем инвентарь игрока
+			if (my_player == NULL) { printf("РЎРЅР°С‡Р°Р»Р° СЃРѕР·РґР°Р№С‚Рµ РїРµСЂСЃРѕРЅР°Р¶Р°!\n"); break; }
+			search_item(item_names, my_player->inventory); // РџРµСЂРµРґР°РµРј РёРЅРІРµРЅС‚Р°СЂСЊ РёРіСЂРѕРєР°
 			break;
 
 		case 10: 
-			if (my_player == NULL) { printf("Сначала создайте персонажа!\n"); break; }
+			if (my_player == NULL) { printf("РЎРЅР°С‡Р°Р»Р° СЃРѕР·РґР°Р№С‚Рµ РїРµСЂСЃРѕРЅР°Р¶Р°!\n"); break; }
 			write_diary(current_day, current_hour, my_player->name, item_names, my_player->inventory);
 			break;
 
 		case 11: 
-			if (my_player == NULL) { printf("Сначала создайте персонажа!\n"); break; }
+			if (my_player == NULL) { printf("РЎРЅР°С‡Р°Р»Р° СЃРѕР·РґР°Р№С‚Рµ РїРµСЂСЃРѕРЅР°Р¶Р°!\n"); break; }
 			check_craft(my_player->inventory, item_names);
 			break;
 		case 12: 
 			if (can_go_adventure(my_player, current_hour)) {
-				start_adventure(my_player, &current_day, &current_hour);
+				start_adventure(my_player, &current_day, &current_hour, item_names);
 			}
 			break;
 
 		default:
-			system("cls"); //чистка строки
-			printf("Неверный пункт ввода меню\n");
+			system("cls"); //С‡РёСЃС‚РєР° СЃС‚СЂРѕРєРё
+			printf("РќРµРІРµСЂРЅС‹Р№ РїСѓРЅРєС‚ РІРІРѕРґР° РјРµРЅСЋ\n");
 			scanf_s("%*s");
-			continue; // возвращает в начало цикла в меню 		
+			continue; // РІРѕР·РІСЂР°С‰Р°РµС‚ РІ РЅР°С‡Р°Р»Рѕ С†РёРєР»Р° РІ РјРµРЅСЋ 		
 		}
 	}
 }
