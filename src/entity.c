@@ -6,7 +6,7 @@
 Entity* generate_entities(char** map, int height, int width, int level, int* count) { //возвращает указатель на массив чтобы получить доступ к динамически созданным объектам 
 	int max_entities = (height * width) / 5; //количество объектов на карте 
 	Entity* entities = (Entity*)malloc(max_entities * sizeof(Entity)); //Выделяем память под массив сущностей (max_entities штук)
-	if (max_entities <= 0) { // <--- ВОТ ТВОЯ ПРОВЕРКА
+	if (max_entities <= 0) { 
 		*count = 0;
 		return NULL;
 	}
